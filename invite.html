@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>You're invited to paint together</title>
+<meta property="og:title" content="You're invited to paint together">
+<meta property="og:site_name" content="Daily Doodle">
+<meta property="og:description" content="Share your paintings with the people you love.">
+<meta property="og:image" content="https://dailydoodleapp.com/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/invite.css">
+</head>
+<body>
+<main>
+<img src="/painting.jpg" width="620" height="740" alt="A painting of a lily pond in a gold frame">
+<h1>You're invited to paint together</h1>
+<p>A friend would like to share paintings with you in Daily Doodle, a painting journal for iPhone.</p>
+<ol>
+<li><strong>First, get Daily Doodle</strong><p>It isn't in the App Store yet. Ask the friend who sent this to add you, and Apple will email you the app.</p></li>
+<li><strong>Then tap the invitation again</strong><p>Go back to your friend's message and tap the picture. Daily Doodle opens with everything filled in.</p></li>
+</ol>
+<div id="typed" hidden>
+<p>If the app ever asks for a code, yours is</p>
+<p id="code"></p>
+</div>
+</main>
+<script>
+// The code stays on this device. Browsers never send what comes after the #.
+const code = location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g, "");
+if (/^[A-HJ-NP-Z2-9]{8}$/.test(code)) {
+  document.getElementById("code").textContent = code.slice(0, 4) + "-" + code.slice(4);
+  document.getElementById("typed").hidden = false;
+}
+</script>
+</body>
+</html>

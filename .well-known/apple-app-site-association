@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5A62SWTUJS.com.clarkmcdo.dailydoodle"],
+        "components": [{ "/": "/invite", "comment": "Invitations to the Salon" }]
+      }
+    ]
+  }
+}

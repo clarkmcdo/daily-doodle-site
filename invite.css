@@ -1,0 +1,14 @@
+@font-face { font-family: Rosarivo; src: url(/fonts/Rosarivo-Regular.ttf); font-display: swap; }
+@font-face { font-family: Figtree; src: url(/fonts/Figtree-Variable.ttf); font-weight: 300 900; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #34336B; color: #fff; font: 1.125rem/1.5 Figtree, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+main { max-width: 30rem; margin: 0 auto; padding: 2.5rem 1.5rem 3.5rem; }
+img { display: block; width: 62%; height: auto; margin: 0 auto 2.25rem; box-shadow: 0 14px 28px #0F0E3280; }
+h1 { font: 400 2.375rem/1.15 Rosarivo, Georgia, serif; text-wrap: balance; margin-bottom: .75rem; }
+p { color: #D5D2F2; text-wrap: pretty; }
+ol { list-style: none; padding: 0; margin: 2rem 0; background: #FCFBFD; color: #2C2A5A; border-radius: 1rem; }
+li { padding: 1.25rem 1.375rem; }
+li + li { border-top: 1px solid #E3DFEF; }
+li strong { display: block; font-size: 1.25rem; font-weight: 600; }
+li p { color: #54517F; margin-top: .25rem; }
+#code { font-size: 1.75rem; font-weight: 600; letter-spacing: .08em; color: #F4C76B; user-select: all; -webkit-user-select: all; }
