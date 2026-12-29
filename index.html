@@ -4,19 +4,165 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily Doodle</title>
-<meta name="description" content="A painting journal for iPhone.">
-<meta property="og:title" content="A painting journal for iPhone">
+<meta name="description" content="A painting journal for iPhone. Paint for a little while, keep your pictures together, and see what your friends are painting.">
+<meta name="theme-color" content="#34336B">
+<meta property="og:title" content="Daily Doodle, a painting journal for iPhone">
 <meta property="og:site_name" content="Daily Doodle">
+<meta property="og:description" content="Paint for a little while, keep your pictures together, and see what your friends are painting.">
+<meta property="og:url" content="https://dailydoodleapp.com/">
 <meta property="og:image" content="https://dailydoodleapp.com/card.jpg">
-<link rel="apple-touch-icon" href="/icon.png">
-<link rel="icon" href="/icon.png">
-<link rel="stylesheet" href="/invite.css">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/Rosarivo-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
+
+<header class="wall">
+  <div class="wide hero">
+    <div>
+      <p class="brand"><img src="icon.png" width="52" height="52" alt="">Daily Doodle</p>
+      <h1>A home for the paintings you make</h1>
+      <p class="lead">Daily Doodle is a painting journal for iPhone. Paint for a little while, keep your pictures together, and see what your friends are painting.</p>
+      <!-- WHEN THE APP IS IN THE APP STORE: swap the next two lines for Apple's badge, linked to the app's page.
+           Apple allows the badge only once people can download the app. Use Apple's own artwork, unchanged, at least 40px tall. -->
+      <p class="soon">Coming to the App Store</p>
+      <a class="button" href="#how">See how it works</a>
+    </div>
+    <img class="hung" src="painting.jpg" width="620" height="740" alt="A painting of a lily pond under a green bridge, in a gold frame">
+  </div>
+</header>
+
 <main>
-<img src="/painting.jpg" width="620" height="740" alt="A painting of a lily pond in a gold frame">
-<h1>Daily Doodle</h1>
-<p>Paint for a little while, keep a journal of it, and share your paintings with the people you love. For iPhone.</p>
+<section class="canvas" id="how">
+  <div class="wide pair">
+    <figure class="month">
+      <img id="month" src="pictures/month-20.webp" width="600" height="800" alt="A finished painting of a haystack at sunset">
+    </figure>
+    <div>
+      <h2>Each day you paint adds to a picture</h2>
+      <p class="lead">Every month begins with a bare canvas. On the days you paint, new brushstrokes appear.</p>
+      <div id="try" hidden>
+        <p id="count" aria-live="polite"></p>
+        <div class="row">
+          <button class="button" id="add" type="button">Paint a day</button>
+          <button class="button plain" id="all" type="button">Show the whole month</button>
+        </div>
+      </div>
+      <p>Twenty days finish the painting, so every month leaves plenty of days for everything else.</p>
+    </div>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="wide">
+    <h2>Paint first. The rest takes a minute.</h2>
+    <div class="trio">
+      <div class="step">
+        <div class="screen" role="img" aria-label="The app's timer, showing 12 minutes and 40 seconds left, with a Pause button and a Finish button">
+          <div class="crop"><img src="pictures/pond-start.webp" width="780" height="700" alt="" loading="lazy"></div>
+          <div class="in mid"><b class="clock">12:40</b><span class="soft">Enjoy your 20 minutes.</span>
+          <div class="btns"><i>Pause</i><i class="red">Finish</i></div></div>
+        </div>
+        <h3>Set aside a little time</h3>
+        <p>Tap one button and pick up your brush. Twenty minutes is a nice start, and you can choose more or less.</p>
+      </div>
+      <div class="step">
+        <div class="screen" role="img" aria-label="The app's save screen, asking How did it go, with a photo of a painting of peonies and a few words about it">
+          <div class="in"><b class="title">How did it go?</b>
+          <div class="line"><span>Time spent</span><span>20 min</span></div></div>
+          <div class="crop inset"><img src="pictures/peonies.webp" width="600" height="732" alt="" loading="lazy"></div>
+          <div class="in"><b class="label">A few words</b><div class="words">Peonies in the blue vase. The pinks finally glow.</div></div>
+        </div>
+        <h3>Keep it in your journal</h3>
+        <p>Add a photo and a few words, or skip them both. If you forget the timer, you can add the time later.</p>
+      </div>
+      <div class="step">
+        <div class="screen" role="img" aria-label="The app's journal for June, with a dab of paint on each of the twelve days that were painted">
+          <div class="in"><b class="title">June</b><span class="soft">You painted on 12 days</span><div class="cal" id="cal"></div>
+          <b class="title small">Sunday 28</b><span class="soft">20 minutes</span></div>
+        </div>
+        <h3>Look back any time</h3>
+        <p>Each day you painted gets a dab of color. Your paintings and words are kept right below, newest first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wall">
+  <div class="wide">
+    <h2>Hang your paintings where friends can see them</h2>
+    <p class="lead">The Salon is a wall that you and your friends share. You choose which paintings to hang, and only friends you’ve said yes to can see them.</p>
+    <div class="salon">
+      <figure><img class="frame" src="pictures/marsh.webp" width="600" height="732" alt="A painting of a red sun setting over a marsh" loading="lazy"><figcaption><b>Marsh at first light</b>Hazel, today, 25 minutes</figcaption></figure>
+      <figure><img class="frame" src="pictures/peonies.webp" width="600" height="732" alt="A painting of pink peonies in a blue vase" loading="lazy"><figcaption><b>Peonies in the blue vase</b>You, yesterday, 20 minutes</figcaption></figure>
+      <figure><img class="frame" src="pictures/poppies.webp" width="600" height="732" alt="A painting of a path through a field of poppies" loading="lazy"><figcaption><b>The long way home</b>Rosalind, Sunday, 40 minutes</figcaption></figure>
+    </div>
+    <div class="trio notes">
+      <p><b>Say “Brava”</b>Cheer for a painting, or write a note about it. Only the painter sees what you send.</p>
+      <p><b>Paint at the same time</b>Your iPhone can tell you when a friend starts painting, so you can join in. It’s up to each of you.</p>
+      <p><b>Keep your words to yourself</b>Friends see the photo, its title, the day and the minutes. What you wrote stays in your journal.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lilac">
+  <div class="wide pair">
+    <div>
+      <h2>A gentle reminder, if you’d like one</h2>
+      <p class="lead">Pick the time and the days that suit you, and a sound you’ll be glad to hear. Tap one to listen.</p>
+    </div>
+    <div class="sounds" id="sounds">
+      <button type="button" data-s="brush-in-a-jar"><b>Brush in a jar</b>Glass, rinsed twice</button>
+      <button type="button" data-s="village-bell"><b>Village bell</b>Two slow tolls</button>
+      <button type="button" data-s="harp"><b>Harp</b>A rising ripple</button>
+      <button type="button" data-s="garden-bird"><b>Garden bird</b>A short song</button>
+      <button type="button" data-s="simple"><b>Simple</b>A plain two-note alert</button>
+    </div>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="wide pair top">
+    <div>
+      <h2>No streaks to keep, and nothing to catch up on</h2>
+      <p class="lead">Miss a day, or a whole month, and the app won’t say a word about it. It’s simply glad when you’re back.</p>
+    </div>
+    <dl>
+      <dt>Do I need to be good at painting?</dt>
+      <dd>Not at all. Beginners, old hands and happy dabblers are all welcome.</dd>
+      <dt>Do I have to share anything?</dt>
+      <dd>No. You can paint and keep a journal all on your own, with no account and no internet.</dd>
+      <dt>What if I only want some of it?</dt>
+      <dd>Turn off anything you don’t want: reminders, photos, the monthly picture, even friends. There’s also a famous painting to greet you each day, if you’d like one.</dd>
+      <dt>What do I need?</dt>
+      <dd>An iPhone with iOS 18 or later, and something to paint with.</dd>
+      <dt>When can I get it?</dt>
+      <dd id="when">It isn’t in the App Store yet. When it is, the button to get it will be right here on this page.</dd>
+    </dl>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="field">
+    <picture><source media="(min-width: 700px)" srcset="pictures/field-wide.webp"><img src="pictures/field-tall.webp" alt="A painting of a path through a field of red poppies" loading="lazy"></picture>
+    <div class="note">
+      <h2>Know someone who paints?</h2>
+      <p>Or someone who keeps meaning to? Send them this page.</p>
+      <button class="button" id="share" type="button">Send to a friend</button>
+      <p id="sent" role="status"></p>
+    </div>
+  </div>
+  <div class="legal"><div class="wide">
+    <p>The paintings, names and entries on this page are examples made for Daily Doodle.</p>
+    <p>iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
+  </div></div>
+</footer>
+
+<script src="home.js"></script>
 </body>
 </html>
