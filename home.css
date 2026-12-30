@@ -87,6 +87,9 @@ dd:last-child { margin-bottom: 0; }
 .legal { background: var(--wall); color: #D5D2F2; font-size: 1rem; }
 .legal .wide { padding-block: 2rem; }
 .legal p + p { margin-top: .5rem; }
+.legal nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-bottom: 1rem; font-size: 1.1875rem; }
+.legal a { color: #fff; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.legal :focus-visible { outline-color: var(--gold); }
 
 @media (min-width: 700px) {
   .hero, .pair { grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2.5rem, 6vw, 6rem); }
