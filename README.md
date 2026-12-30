@@ -4,6 +4,8 @@ The website for Daily Doodle, a painting journal for iPhone. Plain files, no bui
 
 - `index.html` is the front page. It uses `home.css`, `home.js`, `pictures` and `sounds`, and shares `painting.jpg`, `icon.png` and `fonts` with the invitation page.
 - `invite.html` is the page behind an invitation, at `/invite`. It uses `invite.css`, `painting.jpg`, `icon.png` and `fonts`.
+- `robots.txt` and `sitemap.xml` are for search engines. Add each new public page to the sitemap. The invitation page stays out of search results.
+- `favicon.png` is the small picture beside the site's name in searches and tabs.
 - `card.jpg` is the big picture Messages shows with an invitation.
 - `.well-known/apple-app-site-association` lets an iPhone open invitations in the app. Apple reads it from exactly that address.
 - `CNAME` holds the web address, and `.nojekyll` makes GitHub serve the `.well-known` folder.
